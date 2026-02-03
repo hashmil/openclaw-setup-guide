@@ -1,40 +1,34 @@
 ---
 name: bootstrap-memory
-version: 1.0.0
-description: Configures OpenClaw's semantic memory system to use OpenAI embeddings via Doppler-injected secrets.
+version: 2.0.0
+description: Installs the full PARA memory system (init, extract, synthesize loops) and configures OpenAI embeddings.
 ---
 
 # Bootstrap Memory 🧠
 
-This skill configures the `memorySearch` capability in `openclaw.json` to enable vector search over your `MEMORY.md` and session history.
+This skill installs a production-grade, tiered memory system for OpenClaw.
 
-## Tools
+## Features installed
+- **PARA Structure**: Projects, Areas, Resources, Archives folder hierarchy.
+- **Scripts**:
+  - `init.mjs`: Create new tracked entities.
+  - `extract.mjs`: Extract facts from daily notes & sessions.
+  - `session-summary.mjs`: Pre-compaction context saver.
+  - `synthesize.mjs`: Weekly memory decay & ranking.
+- **Config**: Updates `openclaw.json` to enable vector search on these paths.
 
-### `configure_memory`
-Patches the local `openclaw.json` configuration to enable embeddings.
+## Usage
+
+### `install_memory_system`
+Runs the installation script to set up directories and config.
 
 **Requirements:**
-- `OPENAI_API_KEY` must be available in the environment (e.g., via Doppler).
+- `OPENAI_API_KEY` (for embeddings).
 
-**Configuration Applied:**
-```json
-{
-  "agents": {
-    "defaults": {
-      "memorySearch": {
-        "enabled": true,
-        "provider": "openai",
-        "model": "text-embedding-3-small",
-        "apiKey": "env:OPENAI_API_KEY"
-      }
-    }
-  }
-}
-```
-
-## Manual Setup
-To apply this manually, run the provided script or edit your config:
+## Manual Install
 
 ```bash
-node setup.js
+node install.js
 ```
+
+After installation, your agent will have a `HEARTBEAT.md` that drives the memory loop.
